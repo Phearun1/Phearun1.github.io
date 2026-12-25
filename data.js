@@ -141,7 +141,7 @@ window.PORTFOLIO_DATA = {
     education: [
       {
         period: "2026 — Present",
-        title: "M.S. Candidate in AI & Robotics",
+        title: "M.S. in Electronic & Information Engineering (AI)",
         org: "Tsinghua University SIGS",
         detail: "Vision-guided robotic manipulation, tactile fusion & Khmer NLP."
       },
@@ -159,6 +159,12 @@ window.PORTFOLIO_DATA = {
       }
     ],
     experience: [
+      {
+        period: "Aug 2025 — Present",
+        title: "LLM Engineer",
+        org: "Wing Bank",
+        detail: "Khmer data engineering for LLM training and Python-based Retrieval-Augmented Generation (RAG) pipelines."
+      },
       {
         period: "Aug 2024 — Nov 2024",
         title: "Artificial Intelligence Developer",
