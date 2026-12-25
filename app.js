@@ -217,19 +217,6 @@
                   </div>
                 </article>
               `).join('')}
-              ${profile.focusAreas && profile.focusAreas.length ? `
-                <div class="focus-card glass-soft">
-                  <div class="eyebrow" style="margin-bottom:10px;">Focus Areas</div>
-                  <div class="focus-list">
-                    ${profile.focusAreas.map(area => `
-                      <div class="focus-item">
-                        <div class="focus-title">${area.title}</div>
-                        <div class="focus-detail">${area.detail}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
-              ` : ''}
             </div>
           </section>
         </div>
@@ -296,6 +283,19 @@
           <div class="track-head">
             <h2>Background &amp; Skills</h2>
           </div>
+          ${profile.focusAreas && profile.focusAreas.length ? `
+            <div class="focus-card bio-focus-card glass-soft">
+              <h3 class="cv-section-title">Focus Areas</h3>
+              <div class="focus-grid">
+                ${profile.focusAreas.map(area => `
+                  <div class="focus-grid-item">
+                    <div class="focus-title">${area.title}</div>
+                    <div class="focus-detail">${area.detail}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
           <div class="cv-grid">
             <div class="cv-card glass-soft">
               <h3 class="cv-section-title">Education</h3>
@@ -542,6 +542,19 @@
           <div class="sec-row">
             <h2>Background &amp; Skills</h2>
           </div>
+          ${profile.focusAreas && profile.focusAreas.length ? `
+            <div class="focus-card bio-focus-card glass-soft">
+              <h3 class="cv-section-title">Focus Areas</h3>
+              <div class="focus-grid">
+                ${profile.focusAreas.map(area => `
+                  <div class="focus-grid-item">
+                    <div class="focus-title">${area.title}</div>
+                    <div class="focus-detail">${area.detail}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
           <div class="cv-grid">
             <div class="cv-card glass-soft">
               <h3 class="cv-section-title">Education</h3>

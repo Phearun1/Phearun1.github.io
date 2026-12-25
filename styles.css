@@ -565,6 +565,35 @@ svg, img { display: block; }
   padding: 20px 22px;
 }
 
+.bio-focus-card {
+  margin-bottom: 18px;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.focus-grid-item {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bio-focus-card {
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+}
+
 .focus-list {
   display: flex;
   flex-direction: column;
