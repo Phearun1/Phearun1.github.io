@@ -182,7 +182,6 @@
                   <div class="paper-body">
                     <div class="paper-top">
                       <span class="venue-tag" style="color:var(--accent);">${paper.venue}</span>
-                      <span class="mono" style="font-size:10.5px;color:var(--ink-3);">${paper.metric}</span>
                     </div>
                     <h3 class="paper-title">${paper.title}</h3>
                     ${renderBullets(paper.bullets)}
@@ -251,7 +250,6 @@
                 <div class="paper-body">
                   <div class="paper-top">
                     <span class="venue-tag" style="color:var(--accent);">${paper.venue}</span>
-                    <span class="mono" style="font-size:11px;color:var(--ink-3);">${paper.metric}</span>
                   </div>
                   <h3 class="paper-title">${paper.title}</h3>
                   ${renderBullets(paper.bullets)}
@@ -430,8 +428,7 @@
               ${renderVisual(featuredPaper)}
             </div>
             <div>
-              <div class="eyebrow">${featuredPaper.metric}</div>
-              <h2 class="spotlight-title" style="margin-top:5px;">${featuredPaper.title}</h2>
+              <h2 class="spotlight-title">${featuredPaper.title}</h2>
               ${renderBullets(featuredPaper.bullets)}
             </div>
             <div class="spotlight-foot">
@@ -462,7 +459,7 @@
                   <span class="venue-tag">${paper.venue}</span>
                   ${renderVisual(paper)}
                 </div>
-                <div class="eyebrow">${paper.category === 'robotics' ? 'Robotics' : 'Khmer NLP'} · ${paper.metric}</div>
+                <div class="eyebrow">${paper.category === 'robotics' ? 'Robotics' : 'Khmer NLP'}</div>
                 <h3 class="tile-title">${paper.title}</h3>
                 ${renderBullets(paper.bullets)}
                 <div class="tile-actions">
@@ -502,7 +499,7 @@
                   <span class="venue-tag">${paper.venue}</span>
                   ${renderVisual(paper)}
                 </div>
-                <div class="eyebrow">${paper.metric}</div>
+                <div class="eyebrow">${paper.category === 'robotics' ? 'Robotics' : 'Khmer NLP'}</div>
                 <h3 class="tile-title">${paper.title}</h3>
                 ${renderBullets(paper.bullets)}
                 <div class="tile-actions">
