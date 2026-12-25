@@ -1,0 +1,187 @@
+/**
+ * PORTFOLIO DATA — SINGLE SOURCE OF TRUTH
+ * Cheam Chan Phearun — VisionOS Spatial Glass Portfolio
+ */
+window.PORTFOLIO_DATA = {
+  profile: {
+    name: "Cheam Chan Phearun",
+    initials: "CP",
+    role: "AI/LLM Engineer · Robotic Engineer",
+    headline: "Khmer NLP & vision-guided robotics.",
+    shortBio: "Building low-resource Khmer LLM systems, physical UR7e robotic manipulation, and civic web maps at Tsinghua SIGS.",
+    affiliation: "Tsinghua University SIGS",
+    email: "phearun6600@gmail.com",
+    location: "Shenzhen · Phnom Penh",
+    avatarImage: "assets/avatar.jpg",
+    uniLogo: "assets/tsinghua-sigs-logo.png",
+    uniCrest: "assets/tsinghua-crest.png",
+    status: "Open to AI & Robotics Collaborations",
+    socials: [
+      { label: "GitHub", short: "GH", url: "https://github.com/Phearun1" },
+      { label: "LinkedIn", short: "IN", url: "https://www.linkedin.com/in/chanphearun-cheam/" },
+      { label: "Telegram", short: "TG", url: "https://t.me/Phearunnnn" },
+      { label: "Email", short: "@", url: "mailto:phearun6600@gmail.com" }
+    ],
+    metrics: [
+      { value: "2", label: "Khmer NLP" },
+      { value: "3/3", label: "UR7e Runs" },
+      { value: "4", label: "Kbae Cities" },
+      { value: "15+", label: "Repos" }
+    ],
+    focusAreas: [
+      { title: "Khmer NLP & LLM Eval", detail: "Toxicity benchmarks & 4-class classification." },
+      { title: "Vision-Guided Robotics", detail: "Sim-to-real UR7e manipulation & verification." },
+      { title: "Civic Web Tools", detail: "Bilingual Khmer-first public mapping." }
+    ]
+  },
+
+  papers: [
+    {
+      id: "robotic-restoration",
+      category: "robotics",
+      venue: "Robotics & CV · 2026",
+      year: "2026",
+      metric: "2.97 px Mean · 3/3 UR7e",
+      spotlightBadge: "Physical UR7e",
+      title: "Robotic Restoration of a Displaced Tabletop Object with Visual Verification",
+      authors: "Cheam Chan Phearun",
+      image: "assets/robotic-restoration.jpg",
+      imageAlt: "UR7e robotic arm with DH Robotics gripper and RealSense D435i camera restoring a yellow cube",
+      visual: "tensor-grid",
+      featured: true,
+      bullets: [
+        "Single overhead RealSense RGB guides return & verifies final pose",
+        "Sim: 32/32 within 3 mm (Isaac Sim) · 191/192 returns (MuJoCo)",
+        "Real UR7e: 3/3 physical runs passed under 10 px (2.97 px mean)"
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/Phearun1" }
+      ],
+      bibtex: `@techreport{cheam2026robotic,
+  title={Robotic Restoration of a Displaced Tabletop Object with Visual Verification},
+  author={Cheam, Chan Phearun},
+  institution={Tsinghua University SIGS},
+  year={2026}
+}`
+    },
+    {
+      id: "khmer-toxic-evaluator",
+      category: "khmer-nlp",
+      venue: "Khmer NLP · LLM Eval",
+      year: "2026",
+      metric: "JSON · Evidence-Grounded",
+      title: "Khmer Language Toxic Data Evaluator",
+      authors: "Cheam Chan Phearun",
+      image: "",
+      visual: "khmer-toxic",
+      featured: false,
+      bullets: [
+        "Tests multilingual LLMs (incl. Qwen4-35B-A3B) on Khmer toxicity",
+        "Requires JSON label, English translation, Khmer evidence & reason"
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/Phearun1" }
+      ],
+      bibtex: `@misc{cheam2026khmertoxic,
+  title={Khmer Language Toxic Data Evaluator},
+  author={Cheam, Chan Phearun},
+  year={2026},
+  howpublished={Khmer NLP Evaluation Suite}
+}`
+    },
+    {
+      id: "khmer-category-classifier",
+      category: "khmer-nlp",
+      venue: "Khmer NLP · Classification",
+      year: "2026",
+      metric: "4-Class · NFC + Char n-gram",
+      title: "Khmer Language Category Classifier",
+      authors: "Cheam Chan Phearun",
+      image: "",
+      visual: "khmer-classifier",
+      featured: false,
+      bullets: [
+        "Classifies Khmer text: Education, Healthcare, Science & Sport",
+        "COENG-safe Unicode NFC pipeline with Char TF-IDF & XLM-R"
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/Phearun1" }
+      ],
+      bibtex: `@misc{cheam2026khmerclassifier,
+  title={Khmer Language Category Classifier},
+  author={Cheam, Chan Phearun},
+  year={2026},
+  howpublished={Khmer Document Classification Pipeline}
+}`
+    }
+  ],
+
+  projects: [
+    {
+      id: "kbae",
+      category: "fun-project",
+      eyebrow: "Next.js 16 · Leaflet · GeoJSON",
+      stars: "Fun Project · 4 Cities",
+      metric: "Khmer / English · GPS",
+      title: "Kbae — Map of Everyday Places",
+      image: "assets/kbae-preview.webp",
+      imageAlt: "Kbae Phnom Penh interactive map preview with green location pins",
+      visual: "wave-compute",
+      bullets: [
+        "Bilingual map for Phnom Penh, Siem Reap, Kampot & Battambang",
+        "Finds restrooms, water refills, parking & repairs with live GPS"
+      ],
+      links: [
+        { label: "GitHub", url: "https://github.com/Phearun1" }
+      ]
+    }
+  ],
+
+  cv: {
+    education: [
+      {
+        period: "2026 — Present",
+        title: "M.S. Candidate in AI & Robotics",
+        org: "Tsinghua University SIGS",
+        detail: "Vision-guided robotic manipulation, tactile fusion & Khmer NLP."
+      },
+      {
+        period: "2022",
+        title: "B.S. in Computer Science",
+        org: "Paragon International University",
+        detail: "Computer science, algorithms & machine learning."
+      },
+      {
+        period: "2021",
+        title: "B.A. in English",
+        org: "Institute of Foreign Languages (IFL)",
+        detail: "English, literature & technical communication."
+      }
+    ],
+    experience: [
+      {
+        period: "Aug 2024 — Nov 2024",
+        title: "Artificial Intelligence Developer",
+        org: "Digital Government Committee",
+        detail: "Built Khmer LLM text preprocessing, deduplication & PII detection pipeline."
+      },
+      {
+        period: "Aug 2023 — Nov 2023",
+        title: "Artificial Intelligence Developer",
+        org: "Techo Startup Center",
+        detail: "Built Khmer news/education scraping pipelines & contributed to Khmer OCR."
+      }
+    ],
+    skills: [
+      "Python",
+      "PyTorch",
+      "LLMs & Khmer NLP",
+      "Computer Vision",
+      "UR7e · Isaac Sim · MuJoCo",
+      "Next.js & React",
+      "TypeScript",
+      "Leaflet & GeoJSON",
+      "Laravel & PHP"
+    ]
+  }
+};
