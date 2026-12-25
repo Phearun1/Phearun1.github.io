@@ -332,6 +332,27 @@ svg, img { display: block; }
   flex-wrap: wrap;
 }
 
+.social-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(28, 39, 68, 0.06);
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.social-icon-btn:hover {
+  background: #ffffff;
+  color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(28, 39, 68, 0.1);
+}
+
 .dual-track {
   display: grid;
   grid-template-columns: 1.48fr 1fr;
