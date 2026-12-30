@@ -116,9 +116,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span>All</span>
         </a>
-        <a href="#" class="rail-item" data-tab="papers">
+        <a href="#" class="rail-item" data-tab="publications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span>Research</span>
+          <span>Publications</span>
         </a>
         <a href="#" class="rail-item" data-tab="projects">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -170,8 +170,8 @@
         <div class="dual-track">
           <section>
             <div class="track-head">
-              <h2>Khmer NLP &amp; Robotics</h2>
-              <span class="track-count">${DATA.papers.length} Core Works</span>
+              <h2>Completed Projects</h2>
+              <span class="section-cue" aria-hidden="true">✓</span>
             </div>
             <div class="paper-list">
               ${DATA.papers.map(paper => `
@@ -197,18 +197,23 @@
 
           <section>
             <div class="track-head">
-              <h2>Fun Project</h2>
-              <span class="track-count">${DATA.projects.length} Featured</span>
+              <h2>Ongoing Projects</h2>
+              <span class="section-cue section-cue-dot" aria-hidden="true"></span>
             </div>
             <div class="proj-list">
-              ${DATA.projects.map(proj => `
-                <article class="proj-feature-card glass-soft">
+              ${DATA.projects.map(proj => {
+                const isInDevelopment = proj.status === 'in-development';
+                return `
+                <article class="proj-feature-card glass-soft${isInDevelopment ? ' proj-in-development' : ''}">
                   <div class="proj-feature-thumb">
                     <span class="venue-tag">${proj.stars}</span>
                     ${renderVisual(proj)}
                   </div>
                   <div class="proj-feature-body">
-                    <div class="eyebrow">${proj.eyebrow}</div>
+                    <div class="proj-meta-row">
+                      <div class="eyebrow">${proj.eyebrow}</div>
+                      ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
+                    </div>
                     <h3 class="proj-title">${proj.title}</h3>
                     ${renderBullets(proj.bullets)}
                     <div class="paper-links">
@@ -216,33 +221,40 @@
                     </div>
                   </div>
                 </article>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
           </section>
         </div>
       </div>
 
-      <div class="desktop-tab-content" data-tab="papers" style="display:none;">
+      <div class="desktop-tab-content" data-tab="publications" style="display:none;">
         <section>
           <div class="track-head">
-            <h2>Khmer NLP &amp; Robotics</h2>
-            <span class="track-count">${DATA.papers.length} Core Works</span>
+            <h2>Publications</h2>
+            <a href="https://medium.com/@phearun6600" class="chip" target="_blank" rel="noopener">Medium Profile ↗</a>
           </div>
-          <div class="paper-list">
-            ${DATA.papers.map(paper => `
-              <article class="paper-row paper-with-media glass-soft">
-                <div class="paper-thumb">
-                  ${renderVisual(paper)}
-                </div>
-                <div class="paper-body">
-                  <div class="paper-top">
-                    <span class="venue-tag" style="color:var(--accent);">${paper.venue}</span>
+          <div class="pub-list">
+            ${(DATA.publications || []).map(pub => `
+              <article class="pub-card glass-soft">
+                <a href="${pub.url}" class="pub-thumb" target="_blank" rel="noopener">
+                  <span class="venue-tag pub-platform-badge">${pub.platform}</span>
+                  ${renderVisual(pub)}
+                </a>
+                <div class="pub-body">
+                  <div class="pub-meta-row">
+                    <span class="pub-kind-pill">${pub.kind}</span>
+                    <span class="pub-date">${pub.date}</span>
                   </div>
-                  <h3 class="paper-title">${paper.title}</h3>
-                  ${renderBullets(paper.bullets)}
-                  <div class="paper-links">
-                    ${paper.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                    <a href="#" class="chip accent" data-paper-id="${paper.id}">BibTeX</a>
+                  <h3 class="pub-title">
+                    <a href="${pub.url}" target="_blank" rel="noopener">${pub.title}</a>
+                  </h3>
+                  ${renderBullets(pub.bullets)}
+                  <div class="pub-foot">
+                    <a href="${pub.url}" class="pill-btn primary pub-cta" target="_blank" rel="noopener">${pub.ctaLabel || 'Read Publication'} ↗</a>
+                    <div class="pub-tags">
+                      ${(pub.tags || []).map(tag => `<span class="pub-tag">${tag}</span>`).join('')}
+                    </div>
                   </div>
                 </div>
               </article>
@@ -254,18 +266,23 @@
       <div class="desktop-tab-content" data-tab="projects" style="display:none;">
         <section>
           <div class="track-head">
-            <h2>Fun Project</h2>
-            <span class="track-count">${DATA.projects.length} Featured</span>
+            <h2>Ongoing Projects</h2>
+            <span class="section-cue section-cue-dot" aria-hidden="true"></span>
           </div>
           <div class="proj-list">
-            ${DATA.projects.map(proj => `
-              <article class="proj-feature-card glass-soft">
+            ${DATA.projects.map(proj => {
+              const isInDevelopment = proj.status === 'in-development';
+              return `
+              <article class="proj-feature-card glass-soft${isInDevelopment ? ' proj-in-development' : ''}">
                 <div class="proj-feature-thumb">
                   <span class="venue-tag">${proj.stars}</span>
                   ${renderVisual(proj)}
                 </div>
                 <div class="proj-feature-body">
-                  <div class="eyebrow">${proj.eyebrow}</div>
+                  <div class="proj-meta-row">
+                    <div class="eyebrow">${proj.eyebrow}</div>
+                    ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
+                  </div>
                   <h3 class="proj-title">${proj.title}</h3>
                   ${renderBullets(proj.bullets)}
                   <div class="paper-links">
@@ -273,7 +290,8 @@
                   </div>
                 </div>
               </article>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </section>
       </div>
@@ -386,7 +404,7 @@
         </div>
         <nav class="ornament-nav glass">
           <a href="#" class="active" data-tab="overview">Overview</a>
-          <a href="#" data-tab="papers">Research</a>
+          <a href="#" data-tab="publications">Publications</a>
           <a href="#" data-tab="projects">Projects</a>
           <a href="#" data-tab="cv">Bio</a>
         </nav>
@@ -443,12 +461,12 @@
 
         <section>
           <div class="sec-row">
-            <h2>Projects &amp; Research</h2>
+            <h2>Selected Projects</h2>
             <div class="filter-pills glass-soft">
               <button class="active" data-filter="all">All</button>
               <button data-filter="khmer-nlp">Khmer NLP</button>
               <button data-filter="robotics">Robotics</button>
-              <button data-filter="fun-project">Fun Project</button>
+              <button data-filter="ongoing">Ongoing</button>
             </div>
           </div>
 
@@ -468,43 +486,53 @@
                 </div>
               </article>
             `).join('')}
-            ${DATA.projects.map(proj => `
-              <article class="work-tile glass" data-category="${proj.category}">
+            ${DATA.projects.map(proj => {
+              const isInDevelopment = proj.status === 'in-development';
+              return `
+              <article class="work-tile glass${isInDevelopment ? ' proj-in-development' : ''}" data-category="${proj.category}">
                 <div class="tile-vis">
                   <span class="venue-tag">${proj.stars}</span>
                   ${renderVisual(proj)}
                 </div>
-                <div class="eyebrow">${proj.eyebrow}</div>
+                <div class="proj-meta-row">
+                  <div class="eyebrow">${proj.eyebrow}</div>
+                  ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
+                </div>
                 <h3 class="tile-title">${proj.title}</h3>
                 ${renderBullets(proj.bullets)}
                 <div class="tile-actions">
                   ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
                 </div>
               </article>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </section>
       </div>
 
-      <div class="mobile-tab-content" data-tab="papers" style="display:none;">
+      <div class="mobile-tab-content" data-tab="publications" style="display:none;">
         <section>
           <div class="sec-row">
-            <h2>Khmer NLP &amp; Robotics</h2>
-            <span class="track-count">${DATA.papers.length} Core Works</span>
+            <h2>Publications</h2>
+            <a href="https://medium.com/@phearun6600" class="chip" target="_blank" rel="noopener">Medium ↗</a>
           </div>
           <div class="bento-grid">
-            ${DATA.papers.map(paper => `
-              <article class="work-tile glass">
-                <div class="tile-vis">
-                  <span class="venue-tag">${paper.venue}</span>
-                  ${renderVisual(paper)}
+            ${(DATA.publications || []).map(pub => `
+              <article class="work-tile glass pub-mobile-card">
+                <a href="${pub.url}" class="tile-vis" target="_blank" rel="noopener">
+                  <span class="venue-tag">${pub.platform} · ${pub.date}</span>
+                  ${renderVisual(pub)}
+                </a>
+                <div class="pub-meta-row">
+                  <span class="pub-kind-pill">${pub.kind}</span>
+                  <span class="pub-date">${(pub.tags || []).slice(0, 2).join(' · ')}</span>
                 </div>
-                <div class="eyebrow">${paper.category === 'robotics' ? 'Robotics' : 'Khmer NLP'}</div>
-                <h3 class="tile-title">${paper.title}</h3>
-                ${renderBullets(paper.bullets)}
+                <h3 class="tile-title">
+                  <a href="${pub.url}" target="_blank" rel="noopener">${pub.title}</a>
+                </h3>
+                ${renderBullets(pub.bullets)}
                 <div class="tile-actions">
-                  ${paper.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                  <a href="#" class="chip accent" data-paper-id="${paper.id}">BibTeX</a>
+                  <a href="${pub.url}" class="pill-btn primary pub-cta" target="_blank" rel="noopener">${pub.ctaLabel || 'Read Publication'} ↗</a>
                 </div>
               </article>
             `).join('')}
@@ -515,24 +543,29 @@
       <div class="mobile-tab-content" data-tab="projects" style="display:none;">
         <section>
           <div class="sec-row">
-            <h2>Fun Project</h2>
-            <span class="track-count">${DATA.projects.length} Featured</span>
+            <h2>Ongoing Projects</h2>
           </div>
           <div class="bento-grid">
-            ${DATA.projects.map(proj => `
-              <article class="work-tile glass">
+            ${DATA.projects.map(proj => {
+              const isInDevelopment = proj.status === 'in-development';
+              return `
+              <article class="work-tile glass${isInDevelopment ? ' proj-in-development' : ''}">
                 <div class="tile-vis">
                   <span class="venue-tag">${proj.stars}</span>
                   ${renderVisual(proj)}
                 </div>
-                <div class="eyebrow">${proj.eyebrow}</div>
+                <div class="proj-meta-row">
+                  <div class="eyebrow">${proj.eyebrow}</div>
+                  ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
+                </div>
                 <h3 class="tile-title">${proj.title}</h3>
                 ${renderBullets(proj.bullets)}
                 <div class="tile-actions">
                   ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
                 </div>
               </article>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </section>
       </div>

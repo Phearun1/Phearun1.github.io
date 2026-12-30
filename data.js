@@ -119,9 +119,10 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "kbae",
-      category: "fun-project",
+      category: "ongoing",
+      status: "in-development",
       eyebrow: "Next.js 16 · Leaflet · GeoJSON",
-      stars: "Fun Project · 4 Cities",
+      stars: "4 Cities",
       metric: "Khmer / English · GPS",
       title: "Kbae — Map of Everyday Places",
       image: "assets/kbae-preview.webp",
@@ -133,6 +134,27 @@ window.PORTFOLIO_DATA = {
       ],
       links: [
         { label: "GitHub", url: "https://github.com/Phearun1" }
+      ]
+    }
+  ],
+
+  publications: [
+    {
+      id: "tactile-force-vs-time-medium",
+      kind: "Blog",
+      platform: "Medium",
+      date: "Dec 2026",
+      title: "Two Robot Touch Sensors, One Moment to Match",
+      subtitle: "Two robot presses can last just as long and still release at different speeds. Testing when measured force helps align cross-sensor tactile recordings.",
+      image: "assets/tactile-alignment-medium.jpg",
+      imageAlt: "Illustration of two rounded probes pressing soft tactile sensor pads with different depths",
+      url: "https://medium.com/@phearun6600/two-robot-touch-sensors-one-moment-to-match-1a7e2f76b185",
+      ctaLabel: "Read on Medium",
+      tags: ["Robotics", "Tactile Sensing", "Sensors"],
+      bullets: [
+        "Compares full-force vs. checkpoint timing across DIGIT, GelSight Mini & Daimon",
+        "Scores 56 Rosetta Touch release pairs (51/56 late checkpoint · 48/56 full force at ±100 ms)",
+        "Replay stress test: full force holds 10/12 matches when release pace changes"
       ]
     }
   ],
