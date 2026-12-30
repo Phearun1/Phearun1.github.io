@@ -149,6 +149,24 @@ window.PORTFOLIO_DATA = {
 
   publications: [
     {
+      id: "tactile-gel-400-dots-medium",
+      kind: "Blog",
+      platform: "Medium",
+      date: "Dec 2026",
+      title: "400 Tiny Dots, One Soft Gel, and a 3D Puzzle",
+      subtitle: "An optical touch sensor only sees a flat camera image of moving dots. Testing what actually helps a neural network recover full 3D motion in MuJoCo.",
+      image: "assets/tactile-gel-400-dots.jpg",
+      imageAlt: "Illustration of a metal probe pressing into a translucent gel pad covered in 400 tactile markers",
+      url: "https://medium.com/@phearun6600/400-tiny-dots-one-soft-gel-and-a-3d-puzzle-ef9ca10dc05b",
+      ctaLabel: "Read on Medium",
+      tags: ["Robotics", "Tactile Sensing", "MuJoCo"],
+      bullets: [
+        "Headless MuJoCo 4.2 soft-body simulator (400 markers, 120 contacts, 360 frames)",
+        "8-neighbor Dynamic GNN cuts 3D RMSE 47.2% vs. matched single-dot MLP (0.0346 → 0.0182 mm)",
+        "Supervised strain improves depth to 0.0175 mm; 0.50 px jitter exposes Grid GNN fragility"
+      ]
+    },
+    {
       id: "tactile-force-vs-time-medium",
       kind: "Blog",
       platform: "Medium",
