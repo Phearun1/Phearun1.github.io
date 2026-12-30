@@ -38,7 +38,10 @@ window.PORTFOLIO_DATA = {
   papers: [
     {
       id: "robotic-restoration",
-      category: "robotics",
+      homeCategory: "Robotic",
+      homeCategoryKey: "robotic",
+      homeFeatured: true,
+      status: "completed",
       venue: "Robotics & CV · 2026",
       year: "2026",
       metric: "2.97 px Mean · 3/3 UR7e",
@@ -48,7 +51,7 @@ window.PORTFOLIO_DATA = {
       image: "assets/robotic-restoration.jpg",
       imageAlt: "UR7e robotic arm with DH Robotics gripper and RealSense D435i camera restoring a yellow cube",
       visual: "tensor-grid",
-      featured: true,
+      spotlight: true,
       bullets: [
         "Single overhead RealSense RGB guides return & verifies final pose",
         "Sim: 32/32 within 3 mm (Isaac Sim) · 191/192 returns (MuJoCo)",
@@ -66,7 +69,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "khmer-toxic-evaluator",
-      category: "khmer-nlp",
+      homeCategory: "NLP/LLM",
+      homeCategoryKey: "nlp-llm",
+      homeFeatured: true,
+      status: "completed",
       venue: "Khmer NLP · LLM Eval",
       year: "2026",
       metric: "JSON · Evidence-Grounded",
@@ -74,7 +80,6 @@ window.PORTFOLIO_DATA = {
       authors: "Cheam Chan Phearun",
       image: "",
       visual: "khmer-toxic",
-      featured: false,
       bullets: [
         "Tests multilingual LLMs (incl. Qwen4-35B-A3B) on Khmer toxicity",
         "Requires JSON label, English translation, Khmer evidence & reason"
@@ -91,7 +96,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "khmer-category-classifier",
-      category: "khmer-nlp",
+      homeCategory: "NLP/LLM",
+      homeCategoryKey: "nlp-llm",
+      homeFeatured: false,
+      status: "completed",
       venue: "Khmer NLP · Classification",
       year: "2026",
       metric: "4-Class · NFC + Char n-gram",
@@ -99,7 +107,6 @@ window.PORTFOLIO_DATA = {
       authors: "Cheam Chan Phearun",
       image: "",
       visual: "khmer-classifier",
-      featured: false,
       bullets: [
         "Classifies Khmer text: Education, Healthcare, Science & Sport",
         "COENG-safe Unicode NFC pipeline with Char TF-IDF & XLM-R"
@@ -119,7 +126,9 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "kbae",
-      category: "ongoing",
+      homeCategory: "Fun Project",
+      homeCategoryKey: "fun-project",
+      homeFeatured: true,
       status: "in-development",
       eyebrow: "Next.js 16 · Leaflet · GeoJSON",
       stars: "4 Cities",

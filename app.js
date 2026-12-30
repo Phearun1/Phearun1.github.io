@@ -104,6 +104,98 @@
     return String(text).replace(/[&<>"']/g, m => map[m]);
   }
 
+  const allProjects = [...DATA.papers, ...DATA.projects];
+  const homeProjects = ['nlp-llm', 'robotic', 'fun-project'].map(key =>
+    allProjects.find(project => project.homeFeatured && project.homeCategoryKey === key)
+  );
+
+  function renderFeaturedHeader() {
+    return `
+      <div class="track-head featured-head">
+        <h2>Featured Projects</h2>
+        <button type="button" class="pill-btn secondary all-projects-btn" data-go-tab="projects">All Projects →</button>
+      </div>
+    `;
+  }
+
+  function renderProjectLinks(project) {
+    const links = project.links.map(link =>
+      `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`
+    );
+    if (project.bibtex) {
+      links.push(`<a href="#" class="chip accent" data-paper-id="${project.id}">BibTeX</a>`);
+    }
+    return links.join('');
+  }
+
+  function renderProjectTile(project, { home = false, excludeFromAll = false } = {}) {
+    const ongoing = project.status === 'in-development';
+    return `
+      <article class="work-tile glass-soft${ongoing ? ' proj-in-development' : ''}"
+        ${home ? `data-category="${project.homeCategoryKey}"` : ''}
+        ${excludeFromAll ? 'data-exclude-from-all hidden' : ''}>
+        ${home ? `
+          <div class="proj-meta-row">
+            <span class="venue-tag category-pill">${project.homeCategory}</span>
+            ${ongoing ? '<span class="status-pill">In development</span>' :
+              '<span class="status-pill status-pill-completed"><span aria-hidden="true">✓</span> Completed</span>'}
+          </div>
+        ` : ''}
+        <div class="tile-vis">
+          ${!home && project.stars ? `<span class="venue-tag">${project.stars}</span>` : ''}
+          ${renderVisual(project)}
+        </div>
+        ${!home ? `
+          <div class="proj-meta-row">
+            <span class="eyebrow">${project.eyebrow || project.venue}</span>
+            ${ongoing ? '<span class="status-pill">In development</span>' : ''}
+          </div>
+        ` : ''}
+        <h3 class="tile-title">${project.title}</h3>
+        ${renderBullets(project.bullets)}
+        <div class="tile-actions">${renderProjectLinks(project)}</div>
+      </article>
+    `;
+  }
+
+  function renderProjects(desktop = false) {
+    const completed = allProjects.filter(project => project.status === 'completed');
+    const ongoing = allProjects.filter(project => project.status === 'in-development');
+
+    return `
+      <div class="${desktop ? 'dual-track' : 'mobile-project-groups'}">
+        <section>
+          <div class="track-head">
+            <h2>Completed Projects</h2>
+            <span class="section-cue" aria-hidden="true">✓</span>
+          </div>
+          <div class="paper-list">
+            ${completed.map(project => desktop ? `
+              <article class="paper-row paper-with-media glass-soft">
+                <div class="paper-thumb">${renderVisual(project)}</div>
+                <div class="paper-body">
+                  <div class="paper-top"><span class="venue-tag">${project.venue}</span></div>
+                  <h3 class="paper-title">${project.title}</h3>
+                  ${renderBullets(project.bullets)}
+                  <div class="paper-links">${renderProjectLinks(project)}</div>
+                </div>
+              </article>
+            ` : renderProjectTile(project)).join('')}
+          </div>
+        </section>
+        <section>
+          <div class="track-head">
+            <h2>Ongoing Projects</h2>
+            <span class="section-cue section-cue-dot" aria-hidden="true"></span>
+          </div>
+          <div class="proj-list">
+            ${ongoing.map(project => renderProjectTile(project)).join('')}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
   // Desktop Layout 02: Floating Rail & Dual-Track Workspace
   function renderDesktop() {
     const frame = document.querySelector('.spatial-frame');
@@ -112,7 +204,7 @@
     const rail = frame.querySelector('.vision-rail');
     if (rail) {
       rail.innerHTML = `
-        <a href="#" class="rail-item active" data-tab="all">
+        <a href="#" class="rail-item active" data-tab="all" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span>All</span>
         </a>
@@ -167,65 +259,12 @@
       </header>
 
       <div class="desktop-tab-content" data-tab="all">
-        <div class="dual-track">
-          <section>
-            <div class="track-head">
-              <h2>Completed Projects</h2>
-              <span class="section-cue" aria-hidden="true">✓</span>
-            </div>
-            <div class="paper-list">
-              ${DATA.papers.map(paper => `
-                <article class="paper-row paper-with-media glass-soft">
-                  <div class="paper-thumb">
-                    ${renderVisual(paper)}
-                  </div>
-                  <div class="paper-body">
-                    <div class="paper-top">
-                      <span class="venue-tag" style="color:var(--accent);">${paper.venue}</span>
-                    </div>
-                    <h3 class="paper-title">${paper.title}</h3>
-                    ${renderBullets(paper.bullets)}
-                    <div class="paper-links">
-                      ${paper.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                      <a href="#" class="chip accent" data-paper-id="${paper.id}">BibTeX</a>
-                    </div>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-
-          <section>
-            <div class="track-head">
-              <h2>Ongoing Projects</h2>
-              <span class="section-cue section-cue-dot" aria-hidden="true"></span>
-            </div>
-            <div class="proj-list">
-              ${DATA.projects.map(proj => {
-                const isInDevelopment = proj.status === 'in-development';
-                return `
-                <article class="proj-feature-card glass-soft${isInDevelopment ? ' proj-in-development' : ''}">
-                  <div class="proj-feature-thumb">
-                    <span class="venue-tag">${proj.stars}</span>
-                    ${renderVisual(proj)}
-                  </div>
-                  <div class="proj-feature-body">
-                    <div class="proj-meta-row">
-                      <div class="eyebrow">${proj.eyebrow}</div>
-                      ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
-                    </div>
-                    <h3 class="proj-title">${proj.title}</h3>
-                    ${renderBullets(proj.bullets)}
-                    <div class="paper-links">
-                      ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                    </div>
-                  </div>
-                </article>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        </div>
+        <section>
+          ${renderFeaturedHeader()}
+          <div class="home-category-grid">
+            ${homeProjects.map(project => renderProjectTile(project, { home: true })).join('')}
+          </div>
+        </section>
       </div>
 
       <div class="desktop-tab-content" data-tab="publications" style="display:none;">
@@ -264,36 +303,7 @@
       </div>
 
       <div class="desktop-tab-content" data-tab="projects" style="display:none;">
-        <section>
-          <div class="track-head">
-            <h2>Ongoing Projects</h2>
-            <span class="section-cue section-cue-dot" aria-hidden="true"></span>
-          </div>
-          <div class="proj-list">
-            ${DATA.projects.map(proj => {
-              const isInDevelopment = proj.status === 'in-development';
-              return `
-              <article class="proj-feature-card glass-soft${isInDevelopment ? ' proj-in-development' : ''}">
-                <div class="proj-feature-thumb">
-                  <span class="venue-tag">${proj.stars}</span>
-                  ${renderVisual(proj)}
-                </div>
-                <div class="proj-feature-body">
-                  <div class="proj-meta-row">
-                    <div class="eyebrow">${proj.eyebrow}</div>
-                    ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
-                  </div>
-                  <h3 class="proj-title">${proj.title}</h3>
-                  ${renderBullets(proj.bullets)}
-                  <div class="paper-links">
-                    ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                  </div>
-                </div>
-              </article>
-              `;
-            }).join('')}
-          </div>
-        </section>
+        ${renderProjects(true)}
       </div>
 
       <div class="desktop-tab-content" data-tab="cv" style="display:none;">
@@ -394,7 +404,7 @@
     if (!page) return;
 
     const profile = DATA.profile;
-    const featuredPaper = DATA.papers.find(p => p.featured) || DATA.papers[0];
+    const spotlight = homeProjects.find(project => project.spotlight);
 
     page.innerHTML = `
       <header class="top-bar">
@@ -403,7 +413,7 @@
           <span>${profile.name}</span>
         </div>
         <nav class="ornament-nav glass">
-          <a href="#" class="active" data-tab="overview">Overview</a>
+          <a href="#" class="active" data-tab="overview" aria-current="page">Overview</a>
           <a href="#" data-tab="publications">Publications</a>
           <a href="#" data-tab="projects">Projects</a>
           <a href="#" data-tab="cv">Bio</a>
@@ -440,72 +450,32 @@
           <article class="hero-spotlight glass">
             <div class="spotlight-visual">
               <div class="spotlight-badges">
-                <span class="venue-tag" style="color:var(--accent);">Featured</span>
-                <span class="venue-tag">${featuredPaper.venue}</span>
+                <span class="venue-tag category-pill">${spotlight.homeCategory}</span>
+                <span class="venue-tag">${spotlight.venue}</span>
               </div>
-              ${renderVisual(featuredPaper)}
+              ${renderVisual(spotlight)}
             </div>
             <div>
-              <h2 class="spotlight-title">${featuredPaper.title}</h2>
-              ${renderBullets(featuredPaper.bullets)}
+              <h2 class="spotlight-title">${spotlight.title}</h2>
+              ${renderBullets(spotlight.bullets)}
             </div>
             <div class="spotlight-foot">
-              <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                ${featuredPaper.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                <a href="#" class="chip accent" data-paper-id="${featuredPaper.id}">BibTeX</a>
-              </div>
-              <span class="mono" style="font-size:11px;color:var(--ink-3);">${featuredPaper.spotlightBadge || ''}</span>
+              <div class="paper-links">${renderProjectLinks(spotlight)}</div>
+              <span class="mono" style="font-size:11px;color:var(--ink-3);">${spotlight.spotlightBadge || ''}</span>
             </div>
           </article>
         </section>
 
         <section>
-          <div class="sec-row">
-            <h2>Selected Projects</h2>
-            <div class="filter-pills glass-soft">
-              <button class="active" data-filter="all">All</button>
-              <button data-filter="khmer-nlp">Khmer NLP</button>
-              <button data-filter="robotics">Robotics</button>
-              <button data-filter="ongoing">Ongoing</button>
-            </div>
-          </div>
-
-          <div class="bento-grid">
-            ${DATA.papers.map(paper => `
-              <article class="work-tile glass" data-category="${paper.category || 'khmer-nlp'}" data-featured="${paper.featured ? 'true' : 'false'}" ${paper.featured ? 'style="display:none;"' : ''}>
-                <div class="tile-vis">
-                  <span class="venue-tag">${paper.venue}</span>
-                  ${renderVisual(paper)}
-                </div>
-                <div class="eyebrow">${paper.category === 'robotics' ? 'Robotics' : 'Khmer NLP'}</div>
-                <h3 class="tile-title">${paper.title}</h3>
-                ${renderBullets(paper.bullets)}
-                <div class="tile-actions">
-                  ${paper.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                  <a href="#" class="chip accent" data-paper-id="${paper.id}">BibTeX</a>
-                </div>
-              </article>
+          ${renderFeaturedHeader()}
+          <div class="filter-pills glass-soft" role="group" aria-label="Project categories">
+            <button type="button" class="active" data-filter="all" aria-pressed="true">All</button>
+            ${homeProjects.map(project => `
+              <button type="button" data-filter="${project.homeCategoryKey}" aria-pressed="false">${project.homeCategory}</button>
             `).join('')}
-            ${DATA.projects.map(proj => {
-              const isInDevelopment = proj.status === 'in-development';
-              return `
-              <article class="work-tile glass${isInDevelopment ? ' proj-in-development' : ''}" data-category="${proj.category}">
-                <div class="tile-vis">
-                  <span class="venue-tag">${proj.stars}</span>
-                  ${renderVisual(proj)}
-                </div>
-                <div class="proj-meta-row">
-                  <div class="eyebrow">${proj.eyebrow}</div>
-                  ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
-                </div>
-                <h3 class="tile-title">${proj.title}</h3>
-                ${renderBullets(proj.bullets)}
-                <div class="tile-actions">
-                  ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                </div>
-              </article>
-              `;
-            }).join('')}
+          </div>
+          <div class="bento-grid">
+            ${homeProjects.map(project => renderProjectTile(project, { home: true, excludeFromAll: project === spotlight })).join('')}
           </div>
         </section>
       </div>
@@ -541,33 +511,7 @@
       </div>
 
       <div class="mobile-tab-content" data-tab="projects" style="display:none;">
-        <section>
-          <div class="sec-row">
-            <h2>Ongoing Projects</h2>
-          </div>
-          <div class="bento-grid">
-            ${DATA.projects.map(proj => {
-              const isInDevelopment = proj.status === 'in-development';
-              return `
-              <article class="work-tile glass${isInDevelopment ? ' proj-in-development' : ''}">
-                <div class="tile-vis">
-                  <span class="venue-tag">${proj.stars}</span>
-                  ${renderVisual(proj)}
-                </div>
-                <div class="proj-meta-row">
-                  <div class="eyebrow">${proj.eyebrow}</div>
-                  ${isInDevelopment ? '<span class="status-pill">In development</span>' : ''}
-                </div>
-                <h3 class="tile-title">${proj.title}</h3>
-                ${renderBullets(proj.bullets)}
-                <div class="tile-actions">
-                  ${proj.links.map(link => `<a href="${link.url}" class="chip" target="_blank" rel="noopener">${link.label}</a>`).join('')}
-                </div>
-              </article>
-              `;
-            }).join('')}
-          </div>
-        </section>
+        ${renderProjects()}
       </div>
 
       <div class="mobile-tab-content" data-tab="cv" style="display:none;">
@@ -623,52 +567,64 @@
     `;
   }
 
-  // Navigation
   function setupNavigation() {
-    document.querySelectorAll('.rail-item').forEach(item => {
-      item.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelectorAll('.rail-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-        const tab = item.dataset.tab;
-        document.querySelectorAll('.desktop-tab-content').forEach(content => {
-          content.style.display = content.dataset.tab === tab ? 'block' : 'none';
-        });
-      });
-    });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    document.querySelectorAll('.ornament-nav a').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelectorAll('.ornament-nav a').forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        const tab = link.dataset.tab;
-        document.querySelectorAll('.mobile-tab-content').forEach(content => {
+    function bindTabs(layout, navSelector, contentSelector) {
+      const navItems = layout.querySelectorAll(navSelector);
+      const tabs = layout.querySelectorAll(contentSelector);
+
+      function activateTab(tab) {
+        navItems.forEach(item => {
+          const active = item.dataset.tab === tab;
+          item.classList.toggle('active', active);
+          if (active) item.setAttribute('aria-current', 'page');
+          else item.removeAttribute('aria-current');
+        });
+        tabs.forEach(content => {
           content.style.display = content.dataset.tab === tab ? 'block' : 'none';
         });
+      }
+
+      navItems.forEach(item => {
+        item.addEventListener('click', event => {
+          event.preventDefault();
+          activateTab(item.dataset.tab);
+        });
       });
-    });
+
+      layout.querySelectorAll('[data-go-tab]').forEach(button => {
+        button.addEventListener('click', () => {
+          const tab = button.dataset.goTab;
+          activateTab(tab);
+          layout.querySelector(`${navSelector}[data-tab="${tab}"]`).focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+        });
+      });
+    }
+
+    bindTabs(document.querySelector('.spatial-frame'), '.rail-item', '.desktop-tab-content');
+    bindTabs(document.querySelector('.mobile-page'), '.ornament-nav a', '.mobile-tab-content');
   }
 
-  // Mobile filtering (scoped to Overview tab)
   function setupFiltering() {
     const overview = document.querySelector('.mobile-tab-content[data-tab="overview"]');
-    if (!overview) return;
-    const buttons = overview.querySelectorAll('.filter-pills button');
+    const buttons = overview.querySelectorAll('[data-filter]');
     const tiles = overview.querySelectorAll('.work-tile');
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
 
-        const filter = btn.dataset.filter;
+        const filter = button.dataset.filter;
         tiles.forEach(tile => {
-          if (filter === 'all') {
-            tile.style.display = tile.dataset.featured === 'true' ? 'none' : 'flex';
-          } else {
-            tile.style.display = tile.dataset.category === filter ? 'flex' : 'none';
-          }
+          tile.hidden = filter === 'all'
+            ? tile.hasAttribute('data-exclude-from-all')
+            : tile.dataset.category !== filter;
         });
       });
     });
@@ -679,7 +635,7 @@
     document.addEventListener('click', (e) => {
       if (e.target.matches('[data-paper-id]')) {
         e.preventDefault();
-        const paper = DATA.papers.find(p => p.id === e.target.dataset.paperId);
+        const paper = allProjects.find(project => project.id === e.target.dataset.paperId);
         if (paper) showBibtexModal(paper.bibtex, paper.title);
       }
     });
